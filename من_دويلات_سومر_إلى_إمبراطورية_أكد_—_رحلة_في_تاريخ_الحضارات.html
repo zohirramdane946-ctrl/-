@@ -1,0 +1,1937 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>من دويلات سومر إلى إمبراطورية أكد — رحلة في تاريخ الحضارات القديمة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta style) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --arch-featured-border: #c98a6b;
+      --emerald-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --on-error: #ffffff;
+      --error-container: #fbe8e8;
+      --on-error-container: #7d1717;
+
+      /* Data & Map Tokens */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+      --river-stroke: #2c6e7a;
+      --river-wash: #dcebed;
+      --map-land: #efe3d1;
+      --map-sea: #d4e3e3;
+      --clay-tablet: #e9d7bf;
+      --clay-wedge: #4a3022;
+
+      /* Fonts */
+      --font-headline: 'Amiri', 'Cormorant Garamond', serif;
+      --font-body: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Shared Semantic & Focus */
+      --positive: var(--tertiary);
+      --warning: var(--secondary);
+      --focus: var(--primary);
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.5rem + 3.2vw, 3.8rem);
+      --headline-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0;
+      max-width: 65ch;
+      letter-spacing: 0;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.22;
+      color: var(--on-surface);
+      letter-spacing: 0;
+    }
+
+    .title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.28;
+      margin-bottom: var(--space-sm);
+    }
+
+    .section-title em {
+      font-style: normal;
+      color: var(--primary);
+    }
+
+    .subhead {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+
+    .lede {
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.75;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    /* Hero & Navigation Bar */
+    .hero {
+      padding-top: var(--space-xl);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      border-bottom: var(--warm-hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 600;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .toc-link:hover {
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+    }
+
+    /* Terracotta Defining Treatments */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin-block: var(--space-md);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--emerald-border);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+      width: fit-content;
+    }
+
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      width: fit-content;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .arch-card {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      transition: box-shadow var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .arch-card:hover {
+      box-shadow: var(--soft-shadow-raised);
+      transform: translateY(-2px);
+    }
+
+    .arch-card.is-featured {
+      background-color: var(--primary-container);
+      border-color: var(--arch-featured-border);
+    }
+
+    .arch-card .stat-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .arch-card .stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .arch-card.is-featured .stat-value {
+      color: var(--on-primary-container);
+    }
+
+    .arch-card .stat-note {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Section Containers & Bands */
+    .narrative-section {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .tonal-band {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--warm-hairline);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .panel {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-layout.map-first {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+
+    /* Interactive Pill & Tab Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .pill-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0;
+      text-transform: none;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: 1px solid var(--secondary-btn-border);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .pill-tab {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .pill-tab:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .pill-tab[aria-pressed="true"],
+    .pill-tab.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .pill-tab.is-emerald[aria-pressed="true"],
+    .pill-tab.is-emerald.is-active {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    /* Era Timeline Strip */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .era-btn {
+      display: grid;
+      gap: var(--space-xs);
+      text-align: right;
+      min-height: 44px;
+      padding: var(--space-md);
+      border-radius: var(--rounded-lg);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .era-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .era-btn[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 0 0 2px var(--primary);
+    }
+
+    .era-date {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .era-name {
+      font-family: var(--font-headline);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .detail-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .detail-list li::marker {
+      color: var(--primary);
+    }
+
+    /* Map & SVG Visuals */
+    .viz-box {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .map-svg-wrap {
+      width: 100%;
+      min-height: 360px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: var(--warm-hairline);
+      background-color: var(--map-land);
+    }
+
+    .map-svg-wrap svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 360px;
+    }
+
+    .city-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+
+    .city-node:focus-visible {
+      outline: none;
+    }
+
+    .city-node circle.city-dot {
+      transition: r var(--dur-short) var(--ease-out), fill var(--dur-short) var(--ease-out);
+    }
+
+    /* Card Grids */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .info-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      container-type: inline-size;
+    }
+
+    .info-card.is-highlighted {
+      background-color: var(--primary-container);
+      border-color: var(--arch-featured-border);
+    }
+
+    /* Base-60 & Cuneiform Interactive Lab */
+    .lab-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .input-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+
+    .number-input {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 1.05rem;
+      font-weight: 700;
+      width: 140px;
+    }
+
+    .clay-tablet-box {
+      background-color: var(--clay-tablet);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: inset 0 2px 10px rgb(38 27 21 / 0.08);
+    }
+
+    .cuneiform-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      min-height: 68px;
+    }
+
+    .cuneiform-place {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      justify-items: center;
+      min-width: 110px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      background-color: var(--surface-container-low);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+      font-size: 0.95rem;
+    }
+
+    thead th {
+      background-color: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.is-selected {
+      background-color: var(--primary-container);
+    }
+
+    /* Dynasty Bar Chart */
+    .dynasty-chart-wrap {
+      min-height: 300px;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr) 82px;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid transparent;
+      background-color: transparent;
+      text-align: right;
+      width: 100%;
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .bar-row:hover {
+      background-color: var(--surface-container);
+    }
+
+    .bar-row[aria-pressed="true"] {
+      background-color: var(--primary-container);
+      box-shadow: inset 0 0 0 1px var(--arch-featured-border);
+    }
+
+    .bar-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .bar-track {
+      height: 22px;
+      background-color: var(--surface-container);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .bar-fill.is-king {
+      background-color: var(--data-1);
+    }
+
+    .bar-fill.is-peak {
+      background-color: var(--data-2);
+    }
+
+    .bar-fill.is-crisis {
+      background-color: var(--data-3);
+    }
+
+    .bar-fill.is-fall {
+      background-color: var(--data-4);
+    }
+
+    .bar-years {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Callout Quote */
+    .quote-callout {
+      background-color: var(--primary-container);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quote-text {
+      font-family: var(--font-headline);
+      font-size: 1.3rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--on-primary-container);
+    }
+
+    /* Quiz Section */
+    .quiz-card {
+      background-color: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .quiz-option {
+      text-align: right;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+
+    .quiz-option.is-correct {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      box-shadow: inset 0 0 0 2px var(--tertiary);
+    }
+
+    .quiz-option.is-wrong {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      box-shadow: inset 0 0 0 2px var(--error);
+    }
+
+    .quiz-feedback {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .quiz-feedback.is-correct {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+
+    .quiz-feedback.is-wrong {
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Footer */
+    .sources-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-2xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 860px) {
+      .split-layout,
+      .split-layout.map-first {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .tonal-band {
+        padding: var(--space-lg);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+
+      .bar-row {
+        grid-template-columns: 115px minmax(0, 1fr) 68px;
+      }
+
+      .tonal-band {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Hero Header -->
+    <header class="hero">
+      <div class="hero-meta-row">
+        <span class="kicker">مدخل إلى تاريخ الحضارات القديمة — بلاد الرافدين والتحقيب الزمني</span>
+        <span class="badge-emerald">الألف الرابع — الألف الثالث ق.م</span>
+      </div>
+
+      <h1 class="title">من دويلات سومر المستقلة إلى <em>إمبراطورية أكد</em> المركزية</h1>
+      <p class="lede">
+        شكّل قيام الإمبراطورية الأكدية نحو سنة 2334 ق.م تحولًا مفصليًا في الشرق الأدنى القديم: انتقالٌ من نظام المدن-الدول المستقلة التي ازدهرت في جنوب العراق السومري، إلى أول دولة إمبراطورية موحّدة تخضع فيها المدن والأقاليم لسلطة ملكية مركزية.
+      </p>
+
+      <nav class="toc-strip" aria-label="أقسام الدليل التاريخي">
+        <a class="toc-link" href="#sec-periodization">1. التحقيب الزمني للحضارات</a>
+        <a class="toc-link" href="#sec-sumer">2. الحضارة السومرية</a>
+        <a class="toc-link" href="#sec-cuneiform">3. مختبر النظام الستيني</a>
+        <a class="toc-link" href="#sec-akkad-rise">4. نشأة أكد وفتوحات سرجون</a>
+        <a class="toc-link" href="#sec-dynasty">5. ملوك أكد ومسار الانهيار</a>
+        <a class="toc-link" href="#sec-quiz">6. اختبر استيعابك</a>
+      </nav>
+
+      <!-- Arch Metric Row -->
+      <div class="arch-grid" aria-label="مؤشرات زمنية وتاريخية أساسية">
+        <article class="arch-card">
+          <span class="stat-label">فجر التاريخ والكتابة</span>
+          <span class="stat-value">3500–3200 ق.م</span>
+          <span class="stat-note">بداية التدوين في الرافدين</span>
+        </article>
+        <article class="arch-card">
+          <span class="stat-label">ازدهار المدن السومرية</span>
+          <span class="stat-value">6 مدن رئيسية</span>
+          <span class="stat-note">أوروك، أور، لكش، إريدو، نيبور، كيش</span>
+        </article>
+        <article class="arch-card is-featured">
+          <span class="stat-label">عمر الإمبراطورية الأكدية</span>
+          <span class="stat-value">180 عامًا</span>
+          <span class="stat-note">من 2334 إلى 2154 ق.م</span>
+        </article>
+        <article class="arch-card">
+          <span class="stat-label">أطول عهد أكدي</span>
+          <span class="stat-value">55 سنة</span>
+          <span class="stat-note">سرجون المؤسس «ملك الكون»</span>
+        </article>
+      </div>
+    </header>
+
+    <div class="ornament-rule" aria-hidden="true"><span>◆ المحور الأول: التحقيب الزمني ◆</span></div>
+
+    <!-- Section 1: Periodization -->
+    <section id="sec-periodization" class="narrative-section" aria-labelledby="h-periodization">
+      <div>
+        <span class="kicker">الإطار التاريخي العام</span>
+        <h2 id="h-periodization" class="section-title">التحقيب الزمني أداة لتنظيم الزمن لا حدودًا جامدة</h2>
+        <p>
+          التحقيب التاريخي رحلة عبر الزمن لفهم نشأة الحضارات وتطورها؛ وتواريخه تقريبية لأن الحضارات تتعاقب، وكثيرًا ما تتزامن وتتبادل الأفكار والموارد. اختر حقبة أدناه لاستكشاف أبرز تحولاتها.
+        </p>
+      </div>
+
+      <div class="timeline-strip" role="group" aria-label="اختيار الحقبة التاريخية">
+        <button type="button" class="era-btn" id="era-btn-0" aria-pressed="true" onclick="selectEra(0)">
+          <span class="era-date">قبل 3500 ق.م</span>
+          <span class="era-name">عصور ما قبل التاريخ</span>
+        </button>
+        <button type="button" class="era-btn" id="era-btn-1" aria-pressed="false" onclick="selectEra(1)">
+          <span class="era-date">3500–3200 ق.م</span>
+          <span class="era-name">فجر التاريخ</span>
+        </button>
+        <button type="button" class="era-btn" id="era-btn-2" aria-pressed="false" onclick="selectEra(2)">
+          <span class="era-date">3500 ق.م — الألف 1 ق.م</span>
+          <span class="era-name">حضارات ما بين النهرين</span>
+        </button>
+        <button type="button" class="era-btn" id="era-btn-3" aria-pressed="false" onclick="selectEra(3)">
+          <span class="era-date">نحو 3100 ق.م</span>
+          <span class="era-name">الحضارة المصرية القديمة</span>
+        </button>
+        <button type="button" class="era-btn" id="era-btn-4" aria-pressed="false" onclick="selectEra(4)">
+          <span class="era-date">1200 ق.م — 476 م</span>
+          <span class="era-name">الحضارات الكلاسيكية</span>
+        </button>
+      </div>
+
+      <div class="panel" id="era-detail-panel" aria-live="polite"></div>
+    </section>
+
+    <!-- Section 2: Sumerian Civilization & Interactive Map -->
+    <section id="sec-sumer" class="tonal-band" aria-labelledby="h-sumer">
+      <div>
+        <span class="kicker">الألف الرابع قبل الميلاد (3500–3000 ق.م)</span>
+        <h2 id="h-sumer" class="section-title">الحضارة السومرية: كيف أنتج دجلة والفرات <em>دويلات المدن</em>؟</h2>
+        <p>
+          لم تنشأ الحضارة السومرية فجأة، بل جاءت ثمرة تطور تدريجي للمجتمعات الزراعية في جنوب بلاد الرافدين على مدى آلاف السنين. أدت التربة الرسوبية والفيضانات غير المنتظمة إلى ابتكار شبكات الري، ومن ثم نشأة المدن المستقلة.
+        </p>
+      </div>
+
+      <div class="split-layout map-first">
+        <!-- Interactive Vector Map of Mesopotamia -->
+        <div class="viz-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3 class="subhead">خريطة بلاد الرافدين السومرية والأكدية</h3>
+            <span class="badge-emerald" id="map-mode-badge">اضغط على أي مدينة للاستكشاف</span>
+          </div>
+
+          <div class="map-svg-wrap">
+            <svg viewBox="0 0 620 420" role="img" aria-label="خريطة تفاعلية لمدن سومر وأكاد على نهري دجلة والفرات">
+              <!-- Sea / Gulf -->
+              <path d="M 455 340 Q 520 355 620 330 L 620 420 L 420 420 Q 430 375 455 340 Z" fill="var(--map-sea)" />
+              <text x="535" y="395" fill="var(--river-stroke)" font-size="13" font-weight="700" text-anchor="middle">الخليج العربي</text>
+
+              <!-- Region tint labels -->
+              <text x="110" y="55" fill="var(--on-surface-variant)" font-size="13" font-weight="700">نحو سوريا والأناضول</text>
+              <text x="520" y="135" fill="var(--on-surface-variant)" font-size="13" font-weight="700">عيلام (الأهواز)</text>
+
+              <!-- Tigris River (دجلة) -->
+              <path d="M 180 15 C 215 70, 260 115, 295 160 C 335 215, 390 250, 465 345"
+                    fill="none" stroke="var(--river-wash)" stroke-width="14" stroke-linecap="round" />
+              <path d="M 180 15 C 215 70, 260 115, 295 160 C 335 215, 390 250, 465 345"
+                    fill="none" stroke="var(--river-stroke)" stroke-width="3" stroke-linecap="round" />
+              <text x="315" y="140" fill="var(--river-stroke)" font-size="13" font-weight="700">نهر دجلة</text>
+
+              <!-- Euphrates River (الفرات) -->
+              <path d="M 95 25 C 125 90, 170 140, 210 190 C 260 245, 330 295, 455 348"
+                    fill="none" stroke="var(--river-wash)" stroke-width="14" stroke-linecap="round" />
+              <path d="M 95 25 C 125 90, 170 140, 210 190 C 260 245, 330 295, 455 348"
+                    fill="none" stroke="var(--river-stroke)" stroke-width="3" stroke-linecap="round" />
+              <text x="148" y="195" fill="var(--river-stroke)" font-size="13" font-weight="700">نهر الفرات</text>
+
+              <!-- Akkad / Sumer Divider Zone -->
+              <path d="M 140 165 L 400 165" stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 5" opacity="0.7" />
+              <text x="270" y="156" fill="var(--secondary)" font-size="12" font-weight="700" text-anchor="middle">المنطقة الوسطى (أكاد)</text>
+              <text x="270" y="182" fill="var(--tertiary)" font-size="12" font-weight="700" text-anchor="middle">جنوب الرافدين (سومر)</text>
+
+              <!-- Campaign / Route Arrows (toggled by Sargon stepper) -->
+              <g id="map-route-layer" opacity="0">
+                <path id="route-sargon-uruk" d="M 235 128 Q 270 200 315 268" fill="none" stroke="var(--primary)" stroke-width="3" stroke-dasharray="7 5" />
+                <path id="route-sargon-north" d="M 235 128 Q 160 85 95 45" fill="none" stroke="var(--primary)" stroke-width="3" />
+                <path id="route-sargon-east" d="M 235 128 Q 375 110 495 148" fill="none" stroke="var(--primary)" stroke-width="3" />
+              </g>
+
+              <!-- Cities -->
+              <g class="city-node" tabindex="0" role="button" aria-label="مدينة أكد" onclick="selectCity('akkad')" onkeydown="handleCityKey(event, 'akkad')">
+                <circle cx="235" cy="120" r="10" fill="var(--primary)" stroke="var(--on-primary)" stroke-width="2" class="city-dot" id="dot-akkad" />
+                <text x="235" y="103" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="middle">أكد</text>
+              </g>
+
+              <g class="city-node" tabindex="0" role="button" aria-label="مدينة كيش" onclick="selectCity('kish')" onkeydown="handleCityKey(event, 'kish')">
+                <circle cx="222" cy="148" r="8" fill="var(--tertiary)" stroke="var(--on-primary)" stroke-width="2" class="city-dot" id="dot-kish" />
+                <text x="195" y="152" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="end">كيش</text>
+              </g>
+
+              <g class="city-node" tabindex="0" role="button" aria-label="مدينة نيبور" onclick="selectCity('nippur')" onkeydown="handleCityKey(event, 'nippur')">
+                <circle cx="268" cy="205" r="8" fill="var(--tertiary)" stroke="var(--on-primary)" stroke-width="2" class="city-dot" id="dot-nippur" />
+                <text x="248" y="209" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="end">نيبور</text>
+              </g>
+
+              <g class="city-node" tabindex="0" role="button" aria-label="مدينة أوما" onclick="selectCity('umma')" onkeydown="handleCityKey(event, 'umma')">
+                <circle cx="332" cy="240" r="8" fill="var(--secondary)" stroke="var(--on-primary)" stroke-width="2" class="city-dot" id="dot-umma" />
+                <text x="315" y="236" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="end">أوما</text>
+              </g>
+
+              <g class="city-node" tabindex="0" role="button" aria-label="مدينة لكش" onclick="selectCity('lagash')" onkeydown="handleCityKey(event, 'lagash')">
+                <circle cx="375" cy="252" r="8" fill="var(--tertiary)" stroke="var(--on-primary)" stroke-width="2" class="city-dot" id="dot-lagash" />
+                <text x="392" y="256" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="start">لكش</text>
+              </g>
+
+              <g class="city-node" tabindex="0" role="button" aria-label="مدينة أوروك" onclick="selectCity('uruk')" onkeydown="handleCityKey(event, 'uruk')">
+                <circle cx="315" cy="272" r="9" fill="var(--tertiary)" stroke="var(--on-primary)" stroke-width="2" class="city-dot" id="dot-uruk" />
+                <text x="295" y="276" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="end">أوروك</text>
+              </g>
+
+              <g class="city-node" tabindex="0" role="button" aria-label="مدينة أور" onclick="selectCity('ur')" onkeydown="handleCityKey(event, 'ur')">
+                <circle cx="378" cy="316" r="8" fill="var(--tertiary)" stroke="var(--on-primary)" stroke-width="2" class="city-dot" id="dot-ur" />
+                <text x="360" y="320" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="end">أور</text>
+              </g>
+
+              <g class="city-node" tabindex="0" role="button" aria-label="مدينة إريدو" onclick="selectCity('eridu')" onkeydown="handleCityKey(event, 'eridu')">
+                <circle cx="368" cy="346" r="8" fill="var(--tertiary)" stroke="var(--on-primary)" stroke-width="2" class="city-dot" id="dot-eridu" />
+                <text x="350" y="352" fill="var(--on-surface)" font-size="13" font-weight="700" text-anchor="end">إريدو</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="panel" id="city-detail-box" aria-live="polite"></div>
+        </div>
+
+        <!-- Sumerian 4 Factors & 4 Stages -->
+        <div style="display:grid; gap:var(--space-md);">
+          <div class="panel">
+            <h3 class="subhead">مراحل نشأة الحضارة السومرية وتطورها</h3>
+            <div class="btn-row" role="group" aria-label="مراحل التطور السومري">
+              <button type="button" class="pill-tab is-emerald" id="stage-btn-0" aria-pressed="true" onclick="selectSumerStage(0)">1. القرى الزراعية</button>
+              <button type="button" class="pill-tab is-emerald" id="stage-btn-1" aria-pressed="false" onclick="selectSumerStage(1)">2. ظهور المدن</button>
+              <button type="button" class="pill-tab is-emerald" id="stage-btn-2" aria-pressed="false" onclick="selectSumerStage(2)">3. المدن-الدول</button>
+              <button type="button" class="pill-tab is-emerald" id="stage-btn-3" aria-pressed="false" onclick="selectSumerStage(3)">4. التطور الحضاري</button>
+            </div>
+            <div id="sumer-stage-content" aria-live="polite"></div>
+          </div>
+
+          <div class="panel">
+            <h3 class="subhead">العوامل الأربعة لنشأة سومر</h3>
+            <div class="card-grid-2">
+              <div>
+                <span class="kicker">العامل الطبيعي</span>
+                <p>مياه دجلة والفرات والتربة الخصبة؛ فرضت الفيضانات غير المنتظمة إنشاء قنوات الري والسدود.</p>
+              </div>
+              <div>
+                <span class="kicker">العامل الاقتصادي</span>
+                <p>زراعة الشعير والقمح، تربية الأغنام والماعز، الفخار والمنسوجات؛ الفائض أوجد التخصص والتجارة.</p>
+              </div>
+              <div>
+                <span class="kicker">العامل الاجتماعي</span>
+                <p>نمو القرى وتحولها إلى مدن، وظهور طبقات اجتماعية: حكام، كهنة، تجار، حرفيون، وفلاحون.</p>
+              </div>
+              <div>
+                <span class="kicker">العامل السياسي</span>
+                <p>تنظيم مشاريع الري والدفاع عن الأراضي أوجد سلطة محلية ثم مدن-دول مستقلة لكل منها معبد وحاكم.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sumerian Achievements Grid -->
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">أبرز إنجازات الحضارة السومرية</h3>
+        <div class="card-grid-3">
+          <article class="info-card">
+            <span class="badge-brass">أواخر الألف 4 ق.م</span>
+            <h4 class="subhead">الكتابة المسمارية</h4>
+            <p>اختراع التدوين المسماري على الألواح الطينية لتسجيل المعاملات الاقتصادية والأحداث وتنظيم شؤون المدن.</p>
+          </article>
+          <article class="info-card">
+            <span class="badge-brass">العمارة الدينية</span>
+            <h4 class="subhead">بناء الزقورات</h4>
+            <p>تشييد المعابد المدرجة المعروفة بالزقورات كقلب ديني وإداري لكل مدينة-دولة سومرية.</p>
+          </article>
+          <article class="info-card">
+            <span class="badge-brass">العلوم والحساب</span>
+            <h4 class="subhead">النظام العددي الستيني</h4>
+            <p>تطوير الرياضيات والعدّ القائم على الأساس 60، والذي لا يزال أثره قائمًا في قياس الزمن والدوائر.</p>
+          </article>
+          <article class="info-card">
+            <span class="badge-brass">الأدب</span>
+            <h4 class="subhead">ملحمة جلجامش</h4>
+            <p>أحد أقدم وأشهر الأعمال الأدبية الإنسانية التي تناولت أسئلة الخلود والمدينة والملكية.</p>
+          </article>
+          <article class="info-card">
+            <span class="badge-brass">الإدارة</span>
+            <h4 class="subhead">التنظيم السياسي</h4>
+            <p>تأسيس مؤسسات إدارية ودينية مستقلة في كل مدينة لتوزيع الموارد وإدارة شؤون السكان.</p>
+          </article>
+          <article class="info-card">
+            <span class="badge-brass">الهندسة الزراعية</span>
+            <h4 class="subhead">أنظمة الري والسدود</h4>
+            <p>تحويل فيضانات دجلة والفرات غير المنتظمة إلى اقتصاد زراعي منظم عالي الفائض.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Sexagesimal & Cuneiform Lab -->
+    <section id="sec-cuneiform" class="narrative-section" aria-labelledby="h-cuneiform">
+      <div>
+        <span class="kicker">تطبيق تفاعلي على المنجز السومري</span>
+        <h2 id="h-cuneiform" class="section-title">كيف كان السومريون يدوّنون الأعداد <em>بالنظام الستيني</em>؟</h2>
+        <p>
+          اعتمدت الرياضيات السومرية على الأساس 60 (الستيني) بدل الأساس 10. في التدوين المسماري، يُمثَّل العدد 1 بمسمار عمودي، ويُمثَّل العدد 10 بزاوية مائلة. جرّب إدخال أي عدد بين 1 و 3599 لترى تفكيكه إلى مراتب الستينات والآحاد.
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="lab-controls">
+          <div class="input-group">
+            <label for="sexagesimal-input" class="input-label">أدخل عددًا عشريًا (1–3599)</label>
+            <input id="sexagesimal-input" class="number-input" type="number" min="1" max="3599" value="180" oninput="updateSexagesimal(this.value)">
+          </div>
+          <div class="btn-row" role="group" aria-label="قيم تاريخية مقترحة">
+            <button type="button" class="btn-secondary" onclick="setSexagesimalPreset(55)">55 (سنوات حكم سرجون)</button>
+            <button type="button" class="btn-secondary" onclick="setSexagesimalPreset(180)">180 (عمر أكد بالسنوات)</button>
+            <button type="button" class="btn-secondary" onclick="setSexagesimalPreset(360)">360 (دائرة ستينية)</button>
+          </div>
+        </div>
+
+        <div class="clay-tablet-box" id="cuneiform-output" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <div class="ornament-rule" aria-hidden="true"><span>◆ المحور الثاني: قيام الإمبراطورية الأكدية ◆</span></div>
+
+    <!-- Section 4: Origins & Sargon's Rise -->
+    <section id="sec-akkad-rise" class="narrative-section" aria-labelledby="h-akkad-rise">
+      <div>
+        <span class="kicker">2334–2154 ق.م — التحول من المدينة إلى الإمبراطورية</span>
+        <h2 id="h-akkad-rise" class="section-title">أصل الأكديين وصعود <em>سرجون الأكدي</em> من السقاية إلى ملك الكون</h2>
+        <p>
+          هاجر الأكديون من الجزيرة العربية بوصفهم طليعة الشعوب السامية (الجذرية) التي ضمت لاحقًا الأشوريين والآراميين والعموريين والعرب والفينيقيين. استقروا في المنطقة الوسطى وأجزاء من الجنوب، فتشكل أول تنوع عرقي في العراق القديم.
+        </p>
+      </div>
+
+      <!-- Historiographical Debate Quote -->
+      <aside class="quote-callout" aria-label="رأي تاريخي حول العلاقة بين السومريين والأكديين">
+        <span class="kicker">قراءة في المصادر — وديع بشور (كتاب: سومر وأكاد)</span>
+        <p class="quote-text">«من الهام جدًا أنه ليس هناك نص سومري واحد يقول إن الأكاديين كانوا فاتحين، أو بدوًا رحلًا»</p>
+        <p>
+          يدل ذلك على أن السومريين لم يذكروا الأكديين كأعداء، بل كانوا شركاءهم في العراق القديم، وقد تعلّم الأكديون من السومريين مقومات الحضارة والكتابة والإدارة.
+        </p>
+      </aside>
+
+      <!-- 5 Factors -->
+      <div class="panel">
+        <h3 class="subhead">العوامل الخمسة المساعدة على قيام الإمبراطورية الأكدية</h3>
+        <div class="card-grid-3">
+          <div class="info-card is-highlighted">
+            <span class="kicker">1. العامل السياسي</span>
+            <p>الصراعات المحتدمة بين المدن السومرية المستقلة، وخاصة الحرب بين مملكة <strong>أوما</strong> بقيادة لوغال زاغزي ومملكة <strong>لكش</strong> بقيادة أوركاجينا.</p>
+          </div>
+          <div class="info-card">
+            <span class="kicker">2. العامل العسكري</span>
+            <p>تطور القدرة العسكرية لدى الأكديين، وتدريب جيش منظم يمتلك السلاح والتكتيك القتالي المتفوق.</p>
+          </div>
+          <div class="info-card">
+            <span class="kicker">3. العامل الاقتصادي</span>
+            <p>الرغبة في السيطرة المباشرة على الأراضي الزراعية الخصبة وطرق التجارة الإقليمية.</p>
+          </div>
+          <div class="info-card">
+            <span class="kicker">4. العامل الجغرافي</span>
+            <p>الموقع الاستراتيجي لبلاد الرافدين الرابط بين الخليج وإيران شرقًا وسوريا والأناضول شمالًا وغربًا.</p>
+          </div>
+          <div class="info-card">
+            <span class="kicker">5. العامل الحضاري</span>
+            <p>تراكم نظام حضاري وكتابي وإداري متقدم في بلاد الرافدين مكّن من بناء دولة مركزية واسعة.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sargon's Rise Interactive Stepper -->
+      <div class="tonal-band">
+        <div>
+          <span class="kicker">مسار تأسيس أول إمبراطورية في التاريخ</span>
+          <h3 class="subhead">تتبّع صعود سرجون (شاروكين) خطوة بخطوة</h3>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="خطوات صعود سرجون">
+          <button type="button" class="pill-tab" id="sargon-step-0" aria-pressed="true" onclick="selectSargonStep(0)">1. الأسطورة وقصر كيش</button>
+          <button type="button" class="pill-tab" id="sargon-step-1" aria-pressed="false" onclick="selectSargonStep(1)">2. الجيش السري</button>
+          <button type="button" class="pill-tab" id="sargon-step-2" aria-pressed="false" onclick="selectSargonStep(2)">3. صراع أوما ولكش</button>
+          <button type="button" class="pill-tab" id="sargon-step-3" aria-pressed="false" onclick="selectSargonStep(3)">4. معركة أوروك الحاسمة</button>
+          <button type="button" class="pill-tab" id="sargon-step-4" aria-pressed="false" onclick="selectSargonStep(4)">5. الفتوحات والإمبراطورية</button>
+        </div>
+
+        <div class="split-layout">
+          <div class="panel" id="sargon-step-detail" aria-live="polite"></div>
+
+          <div class="panel">
+            <h4 class="subhead">التحول البنيوي الذي أحدثته فتوحات سرجون</h4>
+            <ul class="detail-list">
+              <li><strong>تعزيز الوحدة السياسية:</strong> إنهاء تشرذم المدن-الدول المستقلة تحت حكم مركزي موحد.</li>
+              <li><strong>توسيع المجال التجاري:</strong> تأمين الطرق الممتدة نحو عيلام وسوريا والأناضول.</li>
+              <li><strong>تنظيم الإدارة:</strong> إخضاع معظم المدن السومرية لإدارة مركزية مترابطة.</li>
+              <li><strong>نشر اللغة الأكدية:</strong> تحوّل الأكدية إلى لغة الإدارة والاتصال الإمبراطوري.</li>
+              <li><strong>تطوير مفهوم الملكية:</strong> الانتقال من حاكم مدينة إلى ملك ذي نفوذ إقليمي واسع.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Akkadian Dynasty & Collapse -->
+    <section id="sec-dynasty" class="narrative-section" aria-labelledby="h-dynasty">
+      <div>
+        <span class="kicker">2334–2154 ق.م — سلالة أكد</span>
+        <h2 id="h-dynasty" class="section-title">ملوك الإمبراطورية الأكدية: من <em>الأوج الإلهي</em> إلى الغزو الكوتي</h2>
+        <p>
+          تعاقب على عرش أكد خمسة ملوك بارزين خلال نحو 141 عامًا من الحكم الفعلي، تلتها 39 سنة من الصراعات الداخلية على العرش وهجمات الجوتيين حتى سقوط الدولة سنة 2154 ق.م. اضغط على أي مرحلة في المخطط لقراءة تفاصيلها.
+        </p>
+      </div>
+
+      <div class="split-layout">
+        <!-- Interactive Horizontal Duration Chart -->
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <h3 class="subhead">مدة حكم الملوك ومرحلة الانهيار (بالسنوات)</h3>
+            <span class="badge-brass">المجموع: 180 سنة</span>
+          </div>
+
+          <div class="dynasty-chart-wrap" role="group" aria-label="اختيار ملك أو مرحلة من سلالة أكد">
+            <button type="button" class="bar-row" id="king-btn-0" aria-pressed="true" onclick="selectKing(0)">
+              <span class="bar-name">سرجون (شارو كين)</span>
+              <span class="bar-track"><span class="bar-fill is-king" style="width: 100%;"></span></span>
+              <span class="bar-years">55 سنة</span>
+            </button>
+            <button type="button" class="bar-row" id="king-btn-1" aria-pressed="false" onclick="selectKing(1)">
+              <span class="bar-name">ريموش</span>
+              <span class="bar-track"><span class="bar-fill is-king" style="width: 16.3%;"></span></span>
+              <span class="bar-years">9 سنوات</span>
+            </button>
+            <button type="button" class="bar-row" id="king-btn-2" aria-pressed="false" onclick="selectKing(2)">
+              <span class="bar-name">مانيشيتوشو</span>
+              <span class="bar-track"><span class="bar-fill is-king" style="width: 27.2%;"></span></span>
+              <span class="bar-years">15 سنة</span>
+            </button>
+            <button type="button" class="bar-row" id="king-btn-3" aria-pressed="false" onclick="selectKing(3)">
+              <span class="bar-name">نارام سين</span>
+              <span class="bar-track"><span class="bar-fill is-peak" style="width: 65.4%;"></span></span>
+              <span class="bar-years">36 سنة</span>
+            </button>
+            <button type="button" class="bar-row" id="king-btn-4" aria-pressed="false" onclick="selectKing(4)">
+              <span class="bar-name">شار كالي شري</span>
+              <span class="bar-track"><span class="bar-fill is-crisis" style="width: 43.6%;"></span></span>
+              <span class="bar-years">24 سنة</span>
+            </button>
+            <button type="button" class="bar-row" id="king-btn-5" aria-pressed="false" onclick="selectKing(5)">
+              <span class="bar-name">فوضى وانهيار كوتي</span>
+              <span class="bar-track"><span class="bar-fill is-fall" style="width: 70.9%;"></span></span>
+              <span class="bar-years">39 سنة</span>
+            </button>
+          </div>
+          <p style="font-size: var(--label-size); color: var(--on-surface-variant);">
+            الألوان: الطيني (التأسيس والتثبيت) — الزمردي (أوج القوة) — النحاسي (بداية الأزمة) — الأحمر الترابي (الفوضى والسقوط).
+          </p>
+        </div>
+
+        <!-- King Detail Panel -->
+        <div class="panel" id="king-detail-panel" aria-live="polite"></div>
+      </div>
+
+      <!-- Comparative Table: Sumer vs Akkad -->
+      <div>
+        <h3 class="subhead" style="margin-bottom: var(--space-md);">مقارنة تركيبية: نظام المدن السومرية مقابل الإمبراطورية الأكدية</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>وجه المقارنة</th>
+                <th>الحضارة السومرية (نحو 3500–3000 ق.م)</th>
+                <th>الإمبراطورية الأكدية (2334–2154 ق.م)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>النطاق الجغرافي</strong></td>
+                <td>جنوب بلاد الرافدين بين دجلة والفرات</td>
+                <td>توحيد الجنوب والوسط والتوسع نحو عيلام وسوريا وكردستان وتركيا</td>
+              </tr>
+              <tr>
+                <td><strong>النظام السياسي</strong></td>
+                <td>مدن-دول مستقلة (أوروك، أور، لكش، كيش...) ذات صراعات متكررة</td>
+                <td>دولة ملكية مركزية واحدة تهيمن على الأقاليم وطرق التجارة</td>
+              </tr>
+              <tr>
+                <td><strong>طبيعة السلطة الملكية</strong></td>
+                <td>حاكم محلي مرتبط بمعبد المدينة ومؤسساتها</td>
+                <td>ملكية إمبراطورية شاملة («ملك الكون» ثم تأليه نارام سين: «إله أكد»)</td>
+              </tr>
+              <tr>
+                <td><strong>الإرث اللغوي والثقافي</strong></td>
+                <td>اختراع الكتابة المسمارية والزقورات والنظام الستيني وملحمة جلجامش</td>
+                <td>تبني الإرث السومري ونشر اللغة الأكدية وتطوير النقوش والفنون الملكية</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Interactive Comprehension Check -->
+    <section id="sec-quiz" class="tonal-band" aria-labelledby="h-quiz">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:var(--space-md);">
+        <div>
+          <span class="kicker">مراجعة تفاعلية للمقياس</span>
+          <h2 id="h-quiz" class="section-title">اختبر استيعابك لرحلة سومر وأكد</h2>
+        </div>
+        <div class="btn-row">
+          <span class="badge-emerald" id="quiz-score-badge">النتيجة: 0 / 5</span>
+          <button type="button" class="btn-secondary" id="quiz-reset-btn" onclick="resetQuiz(this)">إعادة الاختبار</button>
+        </div>
+      </div>
+
+      <div id="quiz-container" style="display:grid; gap:var(--space-md);"></div>
+    </section>
+
+    <!-- Sources Footer -->
+    <footer class="sources-footer">
+      <strong>المصادر المعتمدة في بناء هذا العمل التفاعلي:</strong>
+      <span>ملخصات مقياس «مدخل إلى تاريخ الحضارات القديمة» (جامعة غرداية — أولى علوم إنسانية): عرض التحقيب الزمني للحضارات القديمة، عرض الحضارة السومرية، وملخص الحضارة الأكدية (بما في ذلك الإحالة إلى كتاب «سومر وأكاد» لوديع بشور).</span>
+    </footer>
+  </main>
+
+  <script>
+    const ERAS = [
+      {
+        title: `عصور ما قبل التاريخ`,
+        period: `قبل اختراع الكتابة (نحو 3500 ق.م)`,
+        tag: `مرحلة التأسيس البشري`,
+        summary: `تسبق التدوين الكتابي وتمهد للانتقال من الترحال إلى القرى الزراعية المستقرة في بلاد الرافدين وغيرها.`,
+        points: [
+          `العصر الحجري القديم: اعتمد الإنسان على الصيد وجمع الثمار وتطوير الصناعات الحجرية.`,
+          `العصر الحجري الحديث: شهد ثورة الزراعة واستئناس الحيوان والاستقرار في قرى دائمة.`,
+          `ظهور إنجازات مبكرة حاسمة مثل الفخار والنسيج وتطور صناعة الأدوات والفن الصخري.`
+        ]
+      },
+      {
+        title: `فجر التاريخ وبداية التدوين`,
+        period: `نحو 3500 – 3200 ق.م`,
+        tag: `نقطة التحول التاريخي`,
+        summary: `ظهرت الكتابة في بلاد الرافدين كأداة عملية لتنظيم الاقتصاد المتنامي داخل المراكز الحضرية الأولى.`,
+        points: [
+          `بداية الكتابة في بلاد الرافدين ساعدت على تسجيل المعاملات الاقتصادية والأحداث العامة.`,
+          `تنظيم شؤون المدن ومراقبة المخزون الزراعي وحركة التبادل التجاري.`,
+          `تُعدّ هذه المرحلة البداية الفعلية لظهور الحضارات التاريخية المنظمة.`
+        ]
+      },
+      {
+        title: `حضارات ما بين النهرين (العراق القديم)`,
+        period: `3500 ق.م حتى الألف الأول ق.م`,
+        tag: `قلب التفاعل الحضاري`,
+        summary: `سلسلة متعاقبة ومتداخلة من الحضارات التي طورت المدن ثم الإمبراطوريات في حوض دجلة والفرات.`,
+        points: [
+          `السومريون (نحو 3500 ق.م): بناء المدن المستقلة وابتكار الكتابة المسمارية والزقورات.`,
+          `الأكديون (حوالي 2334 ق.م): توحيد المدن السومرية تحت لواء الإمبراطورية الأكدية بقيادة سرجون الأكدي «ملك الجهات الأربعة».`,
+          `الأشوريون والبابليون والكلدانيون: دول وممالك عظمى ازدهرت خلال الألفيتين الثانية والأولى قبل الميلاد.`
+        ]
+      },
+      {
+        title: `الحضارة المصرية القديمة`,
+        period: `توحيد مصر نحو 3100 ق.م`,
+        tag: `حضارة النيل المتزامنة`,
+        summary: `تزامنت مع فجر التاريخ الرافديني وشكلت دولة موحدة مبكرة على ضفاف النيل استمرت عبر 31 أسرة.`,
+        points: [
+          `توحيد القطرين على يد الملك مينا (نارمر) نحو 3100 ق.م واتخاذ مدينة منف عاصمة للبلاد.`,
+          `تطور الكتابة الهيروغليفية وتنظيم جهاز الدولة وتشييد العمائر الكبرى كالأهرامات والمعابد.`,
+          `مر تاريخ مصر بمحطات انتقالية حكم فيها غير المصريين، ومن أبرزهم الهكسوس والرومان.`
+        ]
+      },
+      {
+        title: `الحضارات الكلاسيكية (اليونان والرومان)`,
+        period: `1200 ق.م – 476 م`,
+        tag: `حوض المتوسط`,
+        summary: `امتداد حضاري في شمال شرق المتوسط وأوروبا تبلور بعد عصور الشرق القديم.`,
+        points: [
+          `الحضارة اليونانية (1200–323 ق.م): ازدهرت حتى وفاة الإسكندر الأكبر، وتُعدّ المهد الأساسي للحضارة الغربية.`,
+          `الحضارة الرومانية: نشأت كقرية زراعية سنة 753 ق.م (وردت في العرض بصيغة 753) ثم توسعت لإمبراطورية تسيطر على المتوسط وأجزاء من أوروبا.`,
+          `سقوط الإمبراطورية الرومانية الغربية سنة 476 م، وهو التاريخ المصطلح عليه لبداية العصور الوسطى في أوروبا.`
+        ]
+      }
+    ];
+
+    const CITIES = {
+      akkad: {
+        name: `أكد (عاصمة الإمبراطورية)`,
+        role: `مركز السلطة الأكدية`,
+        desc: `المقر المركزي الذي أسسه سرجون الأكدي لإدارة أول إمبراطورية في التاريخ بعد إخضاع دويلات سومر، وفي عهد شار كالي شري انكمشت السيطرة الفعلية إلى محيطها.`
+      },
+      kish: {
+        name: `كيش`,
+        role: `مدينة سومرية محورية`,
+        desc: `فيها نشأ سرجون وعمل ساقيًا ثم مستشارًا في قصر ملكها أورزبابا. تعرّضت لاحقًا لهجوم لوغال زاغزي ملك أوما قبل أن ينهض سرجون بجيشه السري.`
+      },
+      nippur: {
+        name: `نيبور`,
+        role: `إحدى أهم المدن السومرية`,
+        desc: `من الحواضر السومرية الرئيسية في قلب بلاد الرافدين، وشهدت التطور الديني والإداري المميز لمرحلة المدن-الدول.`
+      },
+      umma: {
+        name: `أوما`,
+        role: `مملكة منافسة بقيادة لوغال زاغزي`,
+        desc: `خاضت صراعًا مريرًا مع مملكة لكش، وانتصرت عليها بقيادة لوغال زاغزي الذي وحّد سومر مؤقتًا واتخذ أوروك عاصمة له قبل هزيمته أمام سرجون.`
+      },
+      lagash: {
+        name: `لكش`,
+        role: `مدينة-دولة بقيادة أوركاجينا`,
+        desc: `من أقدم المدن-الدول السومرية المستقلة؛ دخلت في صراع سياسي وعسكري مع أوما أضعف الجبهة السومرية ومهّد لقيام الإمبراطورية الأكدية.`
+      },
+      uruk: {
+        name: `أوروك`,
+        role: `عاصمة لوغال زاغزي وأهم مركز حضري`,
+        desc: `تطورت من قرية زراعية إلى إحدى أهم المراكز الحضرية في الألف الرابع ق.م، ثم اتخذها لوغال زاغزي عاصمة لسومر قبل أن يقتحمها سرجون ويأسره.`
+      },
+      ur: {
+        name: `أور`,
+        role: `مدينة-دولة سومرية كبرى`,
+        desc: `من أبرز المدن السومرية المستقلة في جنوب الرافدين، اشتهرت بنظامها الإداري ومعابدها المدرجة وتجارتها النشطة عبر الفرات والخليج.`
+      },
+      eridu: {
+        name: `إريدو`,
+        role: `من أقدم المدن السومرية في الجنوب`,
+        desc: `تقع في أقصى جنوب بلاد الرافدين قرب مناطق الترسبات النهرية الخصبة، وتمثل بدايات الاستقرار الحضري والزراعي في سومر.`
+      }
+    };
+
+    const SUMER_STAGES = [
+      {
+        title: `1. مرحلة القرى الزراعية`,
+        badge: `الاستقرار الأول`,
+        text: `استقر السكان في جنوب بلاد الرافدين بين دجلة والفرات، ومارسوا زراعة الشعير والقمح وتربية الأغنام والماعز مستفيدين من التربة الرسوبية الخصبة.`
+      },
+      {
+        title: `2. مرحلة ظهور المدن`,
+        badge: `التحضر المبكر`,
+        text: `بفعل الفائض الزراعي ونمو السكان وتنظيم مشاريع الري والسدود، تحولت القرى تدريجيًا إلى مراكز حضرية كبرى، وفي طليعتها مدينة أوروك.`
+      },
+      {
+        title: `3. مرحلة المدن-الدول`,
+        badge: `الاستقلال السياسي`,
+        text: `برزت مدن مستقلة سياسيًا مثل أور ولكش وكيش وإريدو ونيبور؛ وكان لكل مدينة حاكمها ومعبدها ومؤسساتها الإدارية والدفاعية الخاصة.`
+      },
+      {
+        title: `4. مرحلة التطور الحضاري`,
+        badge: `3500–3000 ق.م`,
+        text: `بلغت الحضارة أوج ازدهارها في الكتابة المسمارية وبناء الزقورات والنظام العددي الستيني والتجارة والإنتاج الأدبي كملحمة جلجامش.`
+      }
+    ];
+
+    const SARGON_STEPS = [
+      {
+        title: `1. الأسطورة والتشابه الديني والنشأة في كيش`,
+        tag: `حوالي 2320 ق.م (في الرواية الأسطورية)`,
+        text: `تروي الأسطورة أن تقليد الزواج المقدس (بدور عشتار وتموز) كان يمنح المولود قداسة يخشاها الملوك فمنعوه. خالفت كاهنة في كيش القرار ووضعت طفلها في سلة قصب في الفرات، فالتقطه الساقي «أكي» وربّاه وعلمه الزراعة والسقاية. كبر سرجون وعمل ساقيًا في قصر أورزبابا ملك كيش، ثم أصبح مستشاره لذكائه وقوته.`,
+        routeVisible: false,
+        focusCity: `kish`
+      },
+      {
+        title: `2. استغلال الفرصة وتكوين الجيش السري`,
+        tag: `التنظيم العسكري المبكر`,
+        text: `استغل سرجون مكانته في البلاط وبدأ بتعليم الأكديين فنون القتال وتزويدهم بالسلاح وتدريبهم على الخطط والحروب سرًا، فتمكن من بناء جيش أكدي قوي ومنضبط في ظرف قياسي.`,
+        routeVisible: false,
+        focusCity: `akkad`
+      },
+      {
+        title: `3. اندلاع الحرب بين أوما ولكش`,
+        tag: `انقسام دويلات سومر`,
+        text: `اندلعت الحرب بين مملكة أوما بقيادة لوغال زاغزي ومملكة لكش بقيادة أوركاجينا. انتصر لوغال زاغزي وتمادى في مهاجمة بقية دويلات سومر ومنها كيش، فأصبح ملك سومر الأوحد واتخذ أوروك عاصمة له.`,
+        routeVisible: true,
+        focusCity: `umma`
+      },
+      {
+        title: `4. معركة أوروك وأسر لوغال زاغزي`,
+        tag: `نهاية نظام المدن المستقلة`,
+        text: `اغتنم سرجون إنهاك المدن السومرية من حروبها الداخلية، وقاد جيشه السري لمهاجمة أوروك. دارت معركة ضخمة انتصر فيها الجيش الأكدي وتم أسر الملك لوغال زاغزي، لتخضع معظم المدن السومرية لسلطة واحدة.`,
+        routeVisible: true,
+        focusCity: `uruk`
+      },
+      {
+        title: `5. الفتوحات الكبرى وتأسيس إمبراطورية أكد`,
+        tag: `2334 ق.م — أول إمبراطورية في التاريخ`,
+        text: `لم يتوقف سرجون عند حدود سومر، بل توجه شمالًا وشرقًا فهاجم عيلام (الأهواز) وسوريا وكردستان وتركيا، وسيطر على طرق التجارة الرئيسية ليؤسس أول إمبراطورية مركزية في التاريخ.`,
+        routeVisible: true,
+        focusCity: `akkad`
+      }
+    ];
+
+    const KINGS = [
+      {
+        name: `سرجون الأكدي (شارو كين)`,
+        dates: `2334 – 2279 ق.م`,
+        duration: `55 سنة`,
+        titleBadge: `ملك الكون / ملك الجهات الأربعة`,
+        phase: `مرحلة التأسيس والتوحيد`,
+        details: [
+          `مؤسس الإمبراطورية الأكدية بعد القضاء على دويلات المدن السومرية وأسر لوغال زاغزي.`,
+          `وسّع النفوذ الأكدي نحو شمال الرافدين وسوريا وعيلام والمناطق الشرقية وتركيا.`,
+          `أرسى الإدارة المركزية ونشر اللغة الأكدية وربط طرق التجارة الإقليمية.`
+        ]
+      },
+      {
+        name: `ريموش`,
+        dates: `2279 – 2270 ق.م`,
+        duration: `9 سنوات`,
+        titleBadge: `خليفة المؤسس`,
+        phase: `مرحلة الدفاع عن الوحدة`,
+        details: [
+          `تولى الحكم بعد وفاة والده سرجون وكان هدفه الأول الحفاظ على تماسك الإمبراطورية.`,
+          `واجه عدة ثورات في المدن التابعة للإمبراطورية واستطاع إخماد بعضها مما أطال عمر الحكم الأكدي.`,
+          `تذكر الروايات التاريخية أنه اغتيل على يد أفراد من حاشيته.`
+        ]
+      },
+      {
+        name: `مانيشيتوشو`,
+        dates: `2270 – 2255 ق.م`,
+        duration: `15 سنة`,
+        titleBadge: `معزز النفوذ الشرقي`,
+        phase: `مرحلة التوطيد والتوسع الاقتصادي`,
+        details: [
+          `خلف أخاه ريموش وعمل على ترسيخ نفوذ الإمبراطورية وإعادة الانضباط السياسي.`,
+          `اهتم بالحملات العسكرية وبالسيطرة على المناطق الشرقية.`,
+          `ساهم في تقوية العلاقات الاقتصادية والسياسية مع الأقاليم المجاورة.`
+        ]
+      },
+      {
+        name: `نارام سين`,
+        dates: `2254 – 2218 ق.م`,
+        duration: `36 سنة`,
+        titleBadge: `«إله أكد» و«ملك الزوايا الأربع في العالم»`,
+        phase: `أوج القوة والاتساع`,
+        details: [
+          `حفيد سرجون وأحد أعظم ملوك أكد؛ في عهده بلغت الإمبراطورية ذروة قوتها واتساع حدودها.`,
+          `أخضع مناطق في شمال الرافدين وقوّى الإدارة المركزية واهتم بالفنون والنقوش الملكية.`,
+          `تميّز عهده بتطور فكرة تقديس الملك واتخاذه مظاهر الألوهية الملكية تعبيرًا عن تعاظم السلطة.`
+        ]
+      },
+      {
+        name: `شار كالي شري`,
+        dates: `2217 – 2193 ق.م`,
+        duration: `24 سنة`,
+        titleBadge: `الملك الأخير واسع النفوذ`,
+        phase: `بداية التصدع والأزمات`,
+        details: [
+          `بدأت في عهده بوادر انهيار الإمبراطورية الأكدية بسبب غزو الجوتيين وانتشار الجفاف.`,
+          `يُرجّح أنه كان آخر ملك أكدي يسيطر فعليًا على مساحة تتجاوز مدينة أكد نفسها.`
+        ]
+      },
+      {
+        name: `الصراعات الداخلية والانهيار الكوتي`,
+        dates: `2193 – 2154 ق.م`,
+        duration: `39 سنة (4 فوضى + 35 سقوطًا)`,
+        titleBadge: `نهاية الدولة الأكدية`,
+        phase: `مرحلة التفكك والسقوط`,
+        details: [
+          `2193–2189 ق.م: سادت الصراعات الداخلية على العرش والفوضى، مما زاد الثورات وانفصال عديد المدن عن المركز.`,
+          `2189–2154 ق.م: تفاقمت الفوضى وانهارت الدولة الأكدية نهائيًا على إثر الهجمات الكوتية (الجوتية).`
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. ما الدلالة التي استخلصها المؤرخ وديع بشور في كتابه «سومر وأكاد» من غياب نصوص سومرية تصف الأكديين كفاتحين؟`,
+        options: [
+          `أن الأكديين كانوا شركاء للسومريين في العراق القديم وتعلموا منهم مقومات الحضارة`,
+          `أن الأكديين لم يدخلوا بلاد الرافدين إلا بعد سقوط بابل`,
+          `أن السومريين لم يعرفوا الكتابة إلا في العهد الأشوري`
+        ],
+        answer: 0,
+        explanation: `يشير النص إلى أنه لا يوجد نص سومري واحد يصف الأكديين كفاتحين أو بدو رحل، مما يدل على الشراكة والتعايش والتعلم المتبادل.`
+      },
+      {
+        q: `2. بين أي مملكتين سومريتين اندلع الصراع السياسي الذي استغله سرجون لاحقًا لتأسيس إمبراطوريته؟`,
+        options: [
+          `أور وإريدو`,
+          `أوما بقيادة لوغال زاغزي ولكش بقيادة أوركاجينا`,
+          `نيبور وبابل`
+        ],
+        answer: 1,
+        explanation: `انتصرت أوما بقيادة لوغال زاغزي على لكش ثم هاجمت دويلات سومر واتخذت أوروك عاصمة لها، فاستغل سرجون هذا الاستنزاف.`
+      },
+      {
+        q: `3. أيّ من الإنجازات الآتية يعود إلى الحضارة السومرية في الألف الرابع قبل الميلاد؟`,
+        options: [
+          `توحيد مصر واتخاذ منف عاصمة لها`,
+          `ابتكار الكتابة المسمارية والنظام العددي الستيني وبناء الزقورات`,
+          `إعلان سقوط الإمبراطورية الرومانية الغربية`
+        ],
+        answer: 1,
+        explanation: `تميزت سومر باختراع الكتابة المسمارية في أواخر الألف الرابع ق.م، والزقورات، والنظام الستيني، وملحمة جلجامش.`
+      },
+      {
+        q: `4. ما اللقب المميز الذي اتخذه الملك نارام سين في أوج قوة الإمبراطورية الأكدية؟`,
+        options: [
+          `«ساقي قصر كيش»`,
+          `«إله أكد» و«ملك الزوايا الأربع في العالم»`,
+          `«حاكم القرية الزراعية الأولى»`
+        ],
+        answer: 1,
+        explanation: `تطورت في عهد نارام سين (حفيد سرجون) فكرة تقديس الملك وألوهيته، فأطلق على نفسه «إله أكد» و«ملك الزوايا الأربع في العالم».`
+      },
+      {
+        q: `5. ما السببان المباشران اللذان مهّدا لانهيار الإمبراطورية الأكدية بدءًا من عهد شار كالي شري حتى 2154 ق.م؟`,
+        options: [
+          `انتشار الجفاف وغزوات الجوتيين (الكوتيين) مع الصراعات الداخلية على العرش`,
+          `فيضان النيل وغزو الهكسوس لمدينة أوروك`,
+          `تحالف الإسكندر الأكبر مع مدينة لكش`
+        ],
+        answer: 0,
+        explanation: `بدأت بوادر الانهيار في عهد شار كالي شري بسبب الجفاف وغزو الجوتيين، ثم تسارعت الفوضى والصراعات على العرش حتى السقوط سنة 2154 ق.م.`
+      }
+    ];
+
+    let quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+
+    function selectEra(index) {
+      const era = ERAS[index];
+      if (!era) return;
+      for (let i = 0; i < ERAS.length; i++) {
+        const btn = document.getElementById(`era-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === index ? `true` : `false`);
+      }
+      const panel = document.getElementById(`era-detail-panel`);
+      if (!panel) return;
+      const itemsHtml = era.points.map(function (pt) {
+        return `<li>${pt}</li>`;
+      }).join(``);
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <h3 class="subhead">${era.title}</h3>
+          <span class="badge-emerald">${era.period}</span>
+        </div>
+        <p>${era.summary}</p>
+        <ul class="detail-list">${itemsHtml}</ul>
+      `;
+    }
+
+    function selectCity(cityKey) {
+      const city = CITIES[cityKey];
+      if (!city) return;
+      const allKeys = Object.keys(CITIES);
+      allKeys.forEach(function (k) {
+        const dot = document.getElementById(`dot-${k}`);
+        if (dot) {
+          dot.setAttribute(`r`, k === cityKey ? `12` : (k === `akkad` || k === `uruk` ? `9` : `8`));
+          dot.setAttribute(`stroke-width`, k === cityKey ? `3.5` : `2`);
+        }
+      });
+      const box = document.getElementById(`city-detail-box`);
+      if (!box) return;
+      box.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <strong class="subhead">${city.name}</strong>
+          <span class="badge-brass">${city.role}</span>
+        </div>
+        <p>${city.desc}</p>
+      `;
+    }
+
+    function handleCityKey(e, cityKey) {
+      if (e.key === `Enter` || e.key === ` `) {
+        e.preventDefault();
+        selectCity(cityKey);
+      }
+    }
+
+    function selectSumerStage(index) {
+      const stage = SUMER_STAGES[index];
+      if (!stage) return;
+      for (let i = 0; i < SUMER_STAGES.length; i++) {
+        const btn = document.getElementById(`stage-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === index ? `true` : `false`);
+      }
+      const container = document.getElementById(`sumer-stage-content`);
+      if (!container) return;
+      container.innerHTML = `
+        <div style="display:grid; gap:var(--space-xs); padding-top:var(--space-xs);">
+          <span class="badge-brass">${stage.badge}</span>
+          <strong style="font-size:1.05rem;">${stage.title}</strong>
+          <p>${stage.text}</p>
+        </div>
+      `;
+    }
+
+    function buildWedgeSvg(tens, ones) {
+      let shapes = ``;
+      let x = 10;
+      for (let t = 0; t < tens; t++) {
+        shapes += `<polygon points="${x},24 ${x + 14},14 ${x + 9},24 ${x + 14},34" fill="var(--clay-wedge)" />`;
+        x += 18;
+      }
+      if (tens > 0 && ones > 0) x += 6;
+      for (let o = 0; o < ones; o++) {
+        shapes += `<polygon points="${x},10 ${x + 8},10 ${x + 4},20 ${x + 4},38 ${x + 4},20" fill="var(--clay-wedge)" />`;
+        shapes += `<rect x="${x + 2.5}" y="14" width="3" height="24" fill="var(--clay-wedge)" />`;
+        x += 12;
+      }
+      if (tens === 0 && ones === 0) {
+        shapes = `<text x="20" y="28" fill="var(--on-surface-variant)" font-size="14" font-weight="700">فراغ (0)</text>`;
+      }
+      const width = Math.max(70, x + 10);
+      return `<svg width="${width}" height="46" viewBox="0 0 ${width} 46" aria-hidden="true">${shapes}</svg>`;
+    }
+
+    function updateSexagesimal(rawVal) {
+      const output = document.getElementById(`cuneiform-output`);
+      if (!output) return;
+      let val = parseInt(rawVal, 10);
+      if (isNaN(val) || val < 1 || val > 3599) {
+        output.innerHTML = `
+          <p style="color:var(--error); font-weight:700;">
+            يُرجى إدخال عدد صحيح بين 1 و 3599 لعرض التمثيل الستيني في خانة الستينات والآحاد.
+          </p>
+        `;
+        return;
+      }
+      const sixties = Math.floor(val / 60);
+      const remainder = val % 60;
+      const sTens = Math.floor(sixties / 10);
+      const sOnes = sixties % 10;
+      const rTens = Math.floor(remainder / 10);
+      const rOnes = remainder % 10;
+
+      const equationText = sixties > 0
+        ? `(${sixties} × 60) + ${remainder} = ${val}`
+        : `${remainder} وحدة`;
+
+      output.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <strong class="subhead">التمثيل على اللوح الطيني للعدد ${val}</strong>
+          <span class="badge-emerald"><bdi dir="ltr">${equationText}</bdi></span>
+        </div>
+        <div class="cuneiform-row">
+          <div class="cuneiform-place">
+            <span class="kicker">مرتبة الستينات (× 60)</span>
+            ${buildWedgeSvg(sTens, sOnes)}
+            <span style="font-size:var(--label-size); font-weight:700;">${sixties} ستينة (${sTens} عشرات، ${sOnes} آحاد)</span>
+          </div>
+          <div class="cuneiform-place">
+            <span class="kicker">مرتبة الآحاد (× 1)</span>
+            ${buildWedgeSvg(rTens, rOnes)}
+            <span style="font-size:var(--label-size); font-weight:700;">${remainder} وحدة (${rTens} عشرات، ${rOnes} آحاد)</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function setSexagesimalPreset(num) {
+      const input = document.getElementById(`sexagesimal-input`);
+      if (input) input.value = num;
+      updateSexagesimal(num);
+    }
+
+    function selectSargonStep(index) {
+      const step = SARGON_STEPS[index];
+      if (!step) return;
+      for (let i = 0; i < SARGON_STEPS.length; i++) {
+        const btn = document.getElementById(`sargon-step-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === index ? `true` : `false`);
+      }
+      const box = document.getElementById(`sargon-step-detail`);
+      if (box) {
+        box.innerHTML = `
+          <span class="badge-emerald">${step.tag}</span>
+          <h4 class="subhead">${step.title}</h4>
+          <p>${step.text}</p>
+        `;
+      }
+      const routeLayer = document.getElementById(`map-route-layer`);
+      if (routeLayer) {
+        routeLayer.setAttribute(`opacity`, step.routeVisible ? `1` : `0`);
+      }
+      if (step.focusCity) {
+        selectCity(step.focusCity);
+      }
+    }
+
+    function selectKing(index) {
+      const king = KINGS[index];
+      if (!king) return;
+      for (let i = 0; i < KINGS.length; i++) {
+        const btn = document.getElementById(`king-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === index ? `true` : `false`);
+      }
+      const panel = document.getElementById(`king-detail-panel`);
+      if (!panel) return;
+      const listHtml = king.details.map(function (d) {
+        return `<li>${d}</li>`;
+      }).join(``);
+      panel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <span class="badge-emerald">${king.dates}</span>
+          <span class="badge-brass">${king.duration}</span>
+        </div>
+        <h3 class="subhead">${king.name}</h3>
+        <p style="font-weight:700; color:var(--primary);">${king.titleBadge} — ${king.phase}</p>
+        <ul class="detail-list">${listHtml}</ul>
+      `;
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById(`quiz-container`);
+      if (!container) return;
+      container.innerHTML = QUIZ_QUESTIONS.map(function (item, qIdx) {
+        const chosen = quizAnswers[qIdx];
+        const optionsHtml = item.options.map(function (optText, oIdx) {
+          let cls = `quiz-option`;
+          if (chosen !== null) {
+            if (oIdx === item.answer) cls += ` is-correct`;
+            else if (oIdx === chosen) cls += ` is-wrong`;
+          }
+          const disabledAttr = chosen !== null ? `disabled` : ``;
+          return `<button type="button" class="${cls}" ${disabledAttr} onclick="answerQuiz(${qIdx}, ${oIdx})">${optText}</button>`;
+        }).join(``);
+
+        let feedbackHtml = ``;
+        if (chosen !== null) {
+          const isOk = chosen === item.answer;
+          feedbackHtml = `
+            <div class="quiz-feedback ${isOk ? `is-correct` : `is-wrong`}">
+              ${isOk ? `إجابة صحيحة: ` : `إجابة غير دقيقة: `}${item.explanation}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="quiz-card">
+            <h3 class="subhead" style="font-size:1.12rem;">${item.q}</h3>
+            <div class="quiz-options">${optionsHtml}</div>
+            ${feedbackHtml}
+          </article>
+        `;
+      }).join(``);
+
+      const score = quizAnswers.reduce(function (acc, ans, idx) {
+        return acc + (ans === QUIZ_QUESTIONS[idx].answer ? 1 : 0);
+      }, 0);
+      const badge = document.getElementById(`quiz-score-badge`);
+      if (badge) badge.textContent = `النتيجة: ${score} / ${QUIZ_QUESTIONS.length}`;
+    }
+
+    function answerQuiz(qIdx, oIdx) {
+      if (quizAnswers[qIdx] !== null) return;
+      quizAnswers[qIdx] = oIdx;
+      renderQuiz();
+    }
+
+    function resetQuiz(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط مرة أخرى للتأكيد`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `إعادة الاختبار`;
+      }
+      quizAnswers = new Array(QUIZ_QUESTIONS.length).fill(null);
+      renderQuiz();
+    }
+
+    function initPage() {
+      selectEra(0);
+      selectCity(`uruk`);
+      selectSumerStage(0);
+      updateSexagesimal(180);
+      selectSargonStep(0);
+      selectKing(0);
+      renderQuiz();
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initPage);
+  </script>
+</body>
+</html>
